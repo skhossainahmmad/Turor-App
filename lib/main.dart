@@ -1,8 +1,9 @@
+import 'package:device_preview_plus/device_preview_plus.dart';
 import 'package:flutter/material.dart';
-import 'package:tutor_app/bottom_bar.dart';
+import 'package:tutor_app/core/global_widegts/bottom_bar.dart';
 
 void main() {
-  runApp(MyApp());
+  runApp(DevicePreview(builder: (context) => MyApp()));
 }
 
 class MyApp extends StatelessWidget {

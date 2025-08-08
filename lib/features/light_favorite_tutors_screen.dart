@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:tutor_app/tutor_card.dart';
+import 'package:tutor_app/core/const/app_color.dart';
+import 'package:tutor_app/core/global_widegts/tutor_card.dart';
 
 class LightFavoriteTutors extends StatefulWidget {
   const LightFavoriteTutors({super.key});
@@ -33,7 +34,14 @@ class _LightFavoriteTutorsState extends State<LightFavoriteTutors> {
 
                   SizedBox(width: MediaQuery.of(context).size.width * 0.1),
 
-                  Text("Favorite Turoris"),
+                  Text(
+                    "Favorite Turoris",
+                    style: TextStyle(
+                      fontSize: 24,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.black,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -41,7 +49,10 @@ class _LightFavoriteTutorsState extends State<LightFavoriteTutors> {
             Expanded(
               child: ListView.builder(
                 itemCount: 15,
-                itemBuilder: (context, index) => TutorCard(),
+                itemBuilder: (context, index) => TutorCard(
+                  nameTextColor: AppColor.backgroundColor,
+                  iconColor: AppColor.ratingStarColor,
+                ),
               ),
             ),
           ],

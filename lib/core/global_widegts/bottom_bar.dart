@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:google_nav_bar/google_nav_bar.dart';
-import 'package:tutor_app/app_color.dart';
-import 'package:tutor_app/light_favorite_tutors.dart';
+import 'package:tutor_app/core/const/app_color.dart';
+import 'package:tutor_app/features/daily_schedule_sceen.dart';
+
+import 'package:tutor_app/features/profile/profile_screen.dart';
+import 'package:tutor_app/features/light_favorite_tutors_screen.dart';
+import 'package:tutor_app/features/messages.dart';
 
 class BottomBar extends StatefulWidget {
   const BottomBar({super.key});
@@ -14,9 +18,10 @@ class _HomeScreenState extends State<BottomBar> {
   int _selectedIndex = 0;
 
   final List<Widget> _screens = const [
+    ProfileScreen(),
+    Messages(),
     LightFavoriteTutors(),
-    // DateScreen(),
-    // MoreScreen(),
+    DailySchedule(),
   ];
 
   @override
@@ -59,14 +64,8 @@ class _HomeScreenState extends State<BottomBar> {
                 },
                 tabs: [
                   GButton(
-                    icon: Icons.home,
-                    leading: Image.asset(
-                      'assets/images/ic_home.png',
-                      width: 44,
-                      height: 44,
-                      color: Colors.white,
-                    ),
-                    text: 'Home',
+                    icon: Icons.person,
+                    text: 'Profile',
                     textStyle: TextStyle(
                       fontFamily: "Chakra Petch", // Specific to this tab
                       fontSize: 14,
@@ -75,13 +74,7 @@ class _HomeScreenState extends State<BottomBar> {
                   ),
                   GButton(
                     icon: Icons.date_range,
-                    leading: Image.asset(
-                      'assets/images/ic_calendar.png',
-                      width: 44,
-                      height: 44,
-                      color: Colors.white,
-                    ),
-                    text: 'Date',
+                    text: 'Messages',
                     textStyle: TextStyle(
                       fontFamily: "Chakra Petch", // Specific to this tab
                       fontSize: 14,
@@ -89,14 +82,18 @@ class _HomeScreenState extends State<BottomBar> {
                     ),
                   ),
                   GButton(
-                    icon: Icons.more_horiz,
-                    leading: Image.asset(
-                      'assets/images/ic_more.png',
-                      width: 44,
-                      height: 44,
-                      color: Colors.white,
+                    icon: Icons.favorite,
+                    text: 'Favorites',
+                    textStyle: TextStyle(
+                      fontFamily: "Chakra Petch", // Specific to this tab
+                      fontSize: 14,
+                      color: AppColor.textPrimaryColor,
                     ),
-                    text: 'More',
+                  ),
+
+                  GButton(
+                    icon: Icons.date_range,
+                    text: 'Schedule',
                     textStyle: TextStyle(
                       fontFamily: "Chakra Petch", // Specific to this tab
                       fontSize: 14,
